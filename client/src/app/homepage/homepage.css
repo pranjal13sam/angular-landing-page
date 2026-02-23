@@ -1,0 +1,17 @@
+
+.owl-nav button.owl-prev,
+
+.owl-nav button.owl-prev {
+  left: 1rem; /* adjust distance from left */
+}
+
+.owl-nav button.owl-next {
+  right: 1rem; /* adjust distance from right */
+}
+
+.owl-nav button.owl-prev:hover,
+
+
+.owl-nav button {
+  z-index: 10;
+}

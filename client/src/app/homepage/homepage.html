@@ -1,0 +1,58 @@
+<!-- Banner Carousel -->
+<div class="max-w-6xl mx-auto px-4 py-6 shadow-lg rounded-lg">
+  <owl-carousel-o [options]="carouselOptions" class="rounded-lg overflow-hidden shadow-lg">
+    <ng-template carouselSlide *ngFor="let img of images">
+      <img [src]="img" alt="banner image" class="w-full h-64 sm:h-80 md:h-96 object-cover" />
+    </ng-template>
+  </owl-carousel-o>
+</div>
+
+<!-- Categories Section -->
+<div class="max-w-6xl mx-auto px-4 py-6">
+  <h2 class="text-2xl font-bold mb-4">Categories</h2>
+  <owl-carousel-o [options]="categoriesOptions">
+    <ng-template carouselSlide *ngFor="let cat of categories">
+      <div
+        class="flex flex-col items-center p-2 bg-white rounded-lg shadow hover:shadow-lg transition"
+      >
+        <img [src]="cat.image" alt="{{ cat.name }}" class="w-auto object-contain mb-2" />
+        <span class="text-sm font-medium text-center">{{ cat.name }}</span>
+      </div>
+    </ng-template>
+  </owl-carousel-o>
+</div>
+
+<!-- Popular Products Section -->
+<div class="max-w-6xl mx-auto px-4 py-6">
+  <h2 class="text-2xl font-bold mb-4">Popular Products</h2>
+
+  <owl-carousel-o [options]="popularProductsOptions">
+    <ng-template carouselSlide *ngFor="let product of popularProducts">
+      <div
+        class="bg-white rounded-xl shadow hover:shadow-lg transition p-4 flex flex-col justify-between h-full"
+      >
+        <!-- Image -->
+        <img
+          [src]="product.image"
+          alt="{{ product.name }}"
+          class="w-full h-32 object-contain mb-3"
+        />
+
+        <!-- Name -->
+        <p class="font-medium text-sm mb-1 line-clamp-2">
+          {{ product.name }}
+        </p>
+
+        <!-- Price -->
+        <p class="font-semibold text-green-600 mb-3">₹{{ product.price }}</p>
+
+        <!-- Add Button -->
+        <button
+          class="cursor-pointer mt-auto bg-green-500 hover:bg-green-600 text-white py-2 rounded-lg text-sm font-semibold transition"
+        >
+          Add
+        </button>
+      </div>
+    </ng-template>
+  </owl-carousel-o>
+</div>
